@@ -1,0 +1,10 @@
+{
+  "name": "hy-digital-studio-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company website for HY Digital Studio featuring a mouse-reactive Three.js background.",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "build": "echo \"Static site ready — no build step required.\""
+  }
+}

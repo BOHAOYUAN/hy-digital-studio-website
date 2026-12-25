@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HY Digital Studio — Autonomous Workflows &amp; Real-Time 3D Systems</title>
+  <meta
+    name="description"
+    content="HY Digital Studio is an independent digital engineering and AI studio founded by Haoyuan Bo, building autonomous workflow software, real-time 3D/WebGL interactive experiences, and developer tools."
+  />
+  <meta property="og:title" content="HY Digital Studio" />
+  <meta
+    property="og:description"
+    content="Independent digital engineering and AI studio building autonomous workflow software, real-time 3D/WebGL experiences, and developer tools."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-viewport reactive background canvas (pointer-events: none) -->
+  <canvas id="studio-canvas" aria-hidden="true"></canvas>
+  <!-- Ambient cursor-following spotlight across entire page -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <!-- Subtle depth vignette -->
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Frosted-glass Apple-style Sticky Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="HY Digital Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.9" />
+            <path d="M7.5 7.5V16.5M12 7.5V16.5M7.5 12H12M14.5 7.5L16.5 11.5L18.5 7.5M16.5 11.5V16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">HY Digital Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#products">Products</a>
+        <a href="#engineering">3D &amp; Systems</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-sm btn-primary magnetic">Contact</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#products">Products</a>
+      <a href="#engineering">3D &amp; Systems</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Independent Engineering &amp; AI Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            Autonomous workflows.<br />
+            <span class="titanium-text">Real-time 3D systems.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            HY Digital Studio designs and ships AI dispatch automation, B2B data infrastructure,
+            and interactive WebGL software — engineered end-to-end from architecture to production.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary magnetic">
+              Explore Products
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-frame spotlight-card tilt-card" data-tilt-max="7">
+            <div class="frame-shine" aria-hidden="true"></div>
+            <img
+              src="./assets/hero-ai-core.jpg"
+              alt="Floating brushed titanium and smoked glass AI compute core representing HY Digital Studio engineering"
+              class="hero-img"
+            />
+            <div class="visual-caption">
+              <span>AI Core Architecture</span>
+              <span class="mono-dim">WebGL &middot; Agents &middot; Automation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero-specs">
+          <div class="spec-item">
+            <dt>Focus</dt>
+            <dd>AI Agents &middot; Automation &middot; WebGL</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Founder</dt>
+            <dd>
+              <a
+                class="inline-link"
+                href="https://www.linkedin.com/in/haoyuan-bo-127908392/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Haoyuan Bo</a>
+            </dd>
+          </div>
+          <div class="spec-item">
+            <dt>Team</dt>
+            <dd>Independent Studio (1&ndash;5)</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Status</dt>
+            <dd>Shipping Active Products</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Selected Products Bento Showcase -->
+    <section class="section section-bordered" id="products">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">01 / Selected Products</p>
+          <h2 class="section-title">Software engineered in-house.</h2>
+          <p class="section-desc">
+            Built around concrete operational bottlenecks — slow lead response, manual prospecting,
+            and friction-heavy content workflows — stripped down to fast, reliable execution.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- LeadGuard Flagship Bento Card (Wide + Visual) -->
+          <article class="bento-card bento-wide spotlight-card tilt-card" data-tilt-max="4">
+            <div class="bento-wide-copy">
+              <div class="card-top">
+                <span class="mono-badge badge-active">
+                  <span class="status-dot dot-sm" aria-hidden="true"></span>
+                  Active Flagship
+                </span>
+                <span class="card-index">01</span>
+              </div>
+              <h3><a class="card-title-link" href="https://financial-primate-d8difc951681dc.service.tcloudbase.com/leadguard/form" target="_blank" rel="noopener noreferrer">LeadGuard</a></h3>
+              <p class="card-role">Speed-to-lead AI dispatch automation</p>
+              <p class="card-body">
+                Webhook-driven intake and dispatch platform engineered for North American residential HVAC contractors.
+                Captures incoming quote requests, classifies equipment type (Central AC, Furnace, Heat Pump),
+                triggers sub-second SMS auto-replies, and tracks SLA countdowns until a job is claimed and booked.
+              </p>
+              <ul class="card-details">
+                <li>Event-driven webhook ingestion with PostgreSQL state tracking</li>
+                <li>Automated AI equipment triage and instant SMS response preview</li>
+                <li>One-click technician claim workflow and live dispatch activity log</li>
+              </ul>
+              <div class="tag-row">
+                <span>Node.js</span>
+                <span>PostgreSQL</span>
+                <span>AI Triage</span>
+                <span>Webhooks</span>
+              </div>
+              <div class="card-cta-row">
+                <a href="https://financial-primate-d8difc951681dc.service.tcloudbase.com/leadguard/form" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary magnetic" aria-label="Try LeadGuard live demo in a new tab">
+                  Try Live Demo
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="bento-wide-media">
+              <img
+                src="./assets/autonomous-layers.jpg"
+                alt="Smoked glass architectural signal layers visualizing autonomous LeadGuard dispatch routing"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- LeadSniper 3.0 -->
+          <article class="bento-card spotlight-card tilt-card" data-tilt-max="5">
+            <div class="card-top">
+              <span class="mono-badge">Shipped Tool</span>
+              <span class="card-index">02</span>
+            </div>
+            <h3>LeadSniper 3.0</h3>
+            <p class="card-role">B2B lead discovery browser extension</p>
+            <p class="card-body">
+              Lightweight browser extension built to accelerate B2B prospecting and structured contact extraction.
+              Replaces repetitive tab-hopping and manual cleanup with a repeatable, local-first pipeline.
+            </p>
+            <ul class="card-details">
+              <li>Automated DOM parsing for structured business metadata</li>
+              <li>Fast filtering and export ready for CRM or outreach sheets</li>
+              <li>Minimal footprint with zero bloated dashboard overhead</li>
+            </ul>
+            <div class="tag-row">
+              <span>JavaScript</span>
+              <span>Browser Extension</span>
+              <span>Extraction</span>
+              <span>Automation</span>
+            </div>
+          </article>
+
+          <!-- Cardify AI 2.0 -->
+          <article class="bento-card spotlight-card tilt-card" data-tilt-max="5">
+            <div class="card-top">
+              <span class="mono-badge">Product Hunt Launch</span>
+              <span class="card-index">03</span>
+            </div>
+            <h3>Cardify AI 2.0</h3>
+            <p class="card-role">AI-powered web utility</p>
+            <p class="card-body">
+              Publicly launched web product compressing multi-step visual and content formatting into a single
+              prompt-driven interface. Shipped end-to-end across product design, frontend interactivity, and deployment.
+            </p>
+            <ul class="card-details">
+              <li>Low-latency prompt-to-output web workflow</li>
+              <li>Clean dark-mode interface focused on generation speed</li>
+              <li>Iterated directly through public launch feedback</li>
+            </ul>
+            <div class="tag-row">
+              <span>Web App</span>
+              <span>AI Workflows</span>
+              <span>UI Systems</span>
+              <span>Cloud Deploy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-Time 3D / WebGL Engineering Showcase -->
+    <section class="section section-bordered" id="engineering">
+      <div class="container">
+        <div class="showcase-split">
+          <div class="showcase-media spotlight-card tilt-card" data-tilt-max="6">
+            <img
+              src="./assets/realtime-sphere.jpg"
+              alt="Crystal refractive geometric wireframe sphere representing real-time 3D and WebGL engineering"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="showcase-copy">
+            <p class="section-label">02 / Capabilities &amp; Craft</p>
+            <h2 class="section-title">Precision across code and real-time graphics.</h2>
+            <p class="section-desc">
+              We build both the invisible automation layer and the interactive surface on top of it —
+              pairing backend reliability with GPU-aware visual engineering.
+            </p>
+
+            <div class="cap-list">
+              <div class="cap-row">
+                <span class="cap-num">01</span>
+                <div>
+                  <h3>Autonomous Workflow Software</h3>
+                  <p>Webhook orchestration, AI triage loops, SLA tracking, and Stealth RPA pipelines that remove manual handoffs.</p>
+                </div>
+              </div>
+              <div class="cap-row">
+                <span class="cap-num">02</span>
+                <div>
+                  <h3>Real-Time 3D &amp; WebGL</h3>
+                  <p>Interactive Three.js interfaces, custom GLSL/HLSL shaders, and Unreal Engine 5 visuals tuned for steady frame pacing.</p>
+                </div>
+              </div>
+              <div class="cap-row">
+                <span class="cap-num">03</span>
+                <div>
+                  <h3>Developer &amp; Data Tools</h3>
+                  <p>Browser extensions, structured extraction tools, and internal dashboards engineered for clean maintainability.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack / Engineering Craft -->
+    <section class="section section-bordered" id="stack">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">03 / Engineering Stack</p>
+          <h2 class="section-title">Production tools we ship with daily.</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card spotlight-card">
+            <h3>Real-Time 3D &amp; Graphics</h3>
+            <ul class="stack-list">
+              <li>Three.js</li>
+              <li>WebGL / GLSL</li>
+              <li>Unreal Engine 5</li>
+              <li>Unity (Shader Graph / HLSL)</li>
+              <li>Niagara VFX</li>
+            </ul>
+          </div>
+
+          <div class="stack-card spotlight-card">
+            <h3>Backend &amp; Data</h3>
+            <ul class="stack-list">
+              <li>Node.js</li>
+              <li>PostgreSQL</li>
+              <li>Java</li>
+              <li>REST &amp; Webhooks</li>
+              <li>Stealth RPA Automation</li>
+            </ul>
+          </div>
+
+          <div class="stack-card spotlight-card">
+            <h3>AI &amp; Agentic Workflows</h3>
+            <ul class="stack-list">
+              <li>AI Agents &amp; Triage</li>
+              <li>Structured Data Extraction</li>
+              <li>Fast Inference Routing</li>
+              <li>Browser Extensions</li>
+              <li>Automated Dispatch Loops</li>
+            </ul>
+          </div>
+
+          <div class="stack-card spotlight-card">
+            <h3>Deployment &amp; Ops</h3>
+            <ul class="stack-list">
+              <li>Vercel</li>
+              <li>Supabase</li>
+              <li>CloudBase</li>
+              <li>Linux VPS</li>
+              <li>Git / CI Workflows</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="craft-note spotlight-card">
+          <h3>How we build with AI</h3>
+          <p>
+            We deploy AI where latency and structured reasoning create real operational leverage:
+            classifying inbound service leads in under a second, turning noisy web data into clean schemas,
+            and connecting autonomous agents directly to production databases and notification pipelines.
+            Every system is built to deploy, inspect, and maintain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-bordered" id="contact">
+      <div class="container">
+        <div class="contact-card spotlight-card tilt-card" data-tilt-max="3">
+          <div class="contact-copy">
+            <p class="section-label">04 / Contact</p>
+            <h2 class="section-title">Work with HY Digital Studio.</h2>
+            <p class="section-desc">
+              Founded and architected by
+              <a
+                class="inline-link"
+                href="https://www.linkedin.com/in/haoyuan-bo-127908392/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Haoyuan Bo</a>.
+              Open to technical collaborations, custom automation builds, and AI product partnerships.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:hyb@hybdigitalstudio.onmicrosoft.com" class="btn btn-primary magnetic" id="email-link">
+              hyb@hybdigitalstudio.onmicrosoft.com
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary magnetic"
+              id="copy-email-btn"
+              data-email="hyb@hybdigitalstudio.onmicrosoft.com"
+            >
+              Copy Email
+            </button>
+            <a
+              href="https://www.linkedin.com/in/haoyuan-bo-127908392/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary magnetic"
+              aria-label="Haoyuan Bo on LinkedIn"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+
+          <p class="contact-meta">
+            Independent Digital Engineering &amp; AI Studio &middot; Team Size 1&ndash;5
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">HY Digital Studio</span>
+        <span class="footer-sep">&middot;</span>
+        <span>
+          Founded by
+          <a
+            class="footer-link"
+            href="https://www.linkedin.com/in/haoyuan-bo-127908392/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Haoyuan Bo</a>
+        </span>
+      </div>
+      <div class="footer-right">
+        <a
+          class="footer-link"
+          href="https://www.linkedin.com/in/haoyuan-bo-127908392/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn</a>
+        <span class="footer-sep">&middot;</span>
+        <span>&copy; <span id="year">2026</span> HY Digital Studio. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./scene.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
