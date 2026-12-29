@@ -32,7 +32,7 @@
   var copyBtn = document.getElementById("copy-email-btn");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var email = copyBtn.getAttribute("data-email") || "hyb@hybdigitalstudio.onmicrosoft.com";
+      var email = copyBtn.getAttribute("data-email") || "hyb@hydigitalstdio.company";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
           function () {

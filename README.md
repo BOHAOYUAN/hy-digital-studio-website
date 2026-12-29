@@ -9,7 +9,7 @@ Independent digital engineering and AI studio website built with clean HTML, CSS
 - Authentic studio copy covering LeadGuard, LeadSniper 3.0, Cardify AI 2.0, capabilities, and technical stack
 
 ## Before Going Live
-Update the contact email (`hyb@hybdigitalstudio.onmicrosoft.com`) in `index.html` and `app.js` if you want to route inquiries to a different address, and optionally add your LinkedIn/X profile URL in the Contact section.
+Update the contact email (`hyb@hydigitalstdio.company`) in `index.html` and `app.js` if you want to route inquiries to a different address, and optionally add your LinkedIn/X profile URL in the Contact section.
 
 ## Push to GitHub
 ```bash
